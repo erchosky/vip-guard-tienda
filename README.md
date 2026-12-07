@@ -13,6 +13,10 @@ Los pagos se registran manualmente. Para configurar la primera publicación, con
 
 ---
 
+## Por dónde empezaría
+
+Para entender el panel, yo haría el ciclo entero con un miembro de prueba: revisar su acceso, apuntar una renovación ficticia y comprobar qué queda reflejado. La tienda tiene su propio recorrido para consultar productos y organizar las ventas.
+
 ## Cómo funciona
 
 ### Un cliente entra al VIP
