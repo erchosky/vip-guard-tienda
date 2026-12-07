@@ -1,5 +1,10 @@
 # VIP Guard + Tienda
 
+La idea de este proyecto es quitar de en medio el trabajo repetitivo de gestionar un canal VIP y una tienda en Telegram. En vez de estar mirando quién ha pagado, a quién le caduca el acceso y qué productos quedan, tienes un bot y un panel donde centralizarlo todo.
+
+El bot se encarga de los accesos, las renovaciones y los avisos; desde el panel puedes gestionar miembros, planes, productos y ventas. Los pagos se siguen registrando manualmente, no hay una pasarela que cobre sola.
+
+
 Gestión de un canal VIP de pago y una tienda dentro de Telegram. El bot coordina accesos y avisos; el panel reúne miembros, planes, productos, ventas y clientes.
 
 Los pagos se registran manualmente. Para configurar la primera publicación, consulta [la guía de puesta en marcha](docs/PUESTA_EN_MARCHA.md).
