@@ -107,7 +107,8 @@ select pg_temp.check((select vip_paid_cents from public.customer_stats where cus
 do $$ begin
   delete from public.customers where id = 'e0000000-0000-4000-8000-000000000001';
   raise exception 'FALLO: se pudo borrar un cliente con pagos';
-exception when foreign_key_violation then null; end $$;
+-- PostgreSQL 18 distingue RESTRICT con su propio código de error.
+exception when foreign_key_violation or restrict_violation then null; end $$;
 -- Avisos: solo el más cercano, una vez, y no si la compra fue dentro de la ventana.
 insert into public.customers (id, telegram_id) values ('e0000000-0000-4000-8000-000000000003', 800000003);
 create temp table r5 as select * from public.vip_register_payment(
