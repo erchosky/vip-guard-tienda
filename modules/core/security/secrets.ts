@@ -7,7 +7,3 @@ export function safeEqual(received: unknown, expected: string) {
   return timingSafeEqual(digest(received), digest(expected));
 }
 
-export function safeErrorMessage(error: unknown) {
-  if (!(error instanceof Error)) return "Error interno";
-  return error.name === "Error" ? "Error interno" : error.name;
-}

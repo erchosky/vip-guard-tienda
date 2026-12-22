@@ -38,7 +38,3 @@ export function appUrl(): string {
   return env().NEXT_PUBLIC_APP_URL.replace(/\/+$/, "");
 }
 
-/** Para tests: olvida la configuración leída. */
-export function resetEnvCache() {
-  cache = null;
-}
