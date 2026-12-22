@@ -13,7 +13,7 @@ export default async function ShopSettingsPage() {
   return (
     <>
       <PageHeader title="Ajustes" />
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader title="Marca y contacto" />
           <CardBody><BrandForm action={saveBrandAction} brand={{ name: brand.name, tagline: brand.tagline, contactUsername: brand.contactUsername, logo: brand.logoPath && brand.logoUrl ? { path: brand.logoPath, url: brand.logoUrl, width: 0, height: 0 } : null }} /></CardBody>

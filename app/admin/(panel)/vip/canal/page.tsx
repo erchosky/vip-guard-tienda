@@ -31,6 +31,8 @@ function Check({ ok, label, warn }: { ok: boolean | null; label: string; warn?: 
   );
 }
 
+const isFuture = (iso: string | null | undefined) => Boolean(iso) && new Date(iso as string).getTime() > Date.now();
+
 export default async function ChannelPage() {
   const [bot, channel, settings, scheduler, cron] = await Promise.all([
     botStatus(),
@@ -42,12 +44,12 @@ export default async function ChannelPage() {
   const check = (channel.last_check && "ok" in channel.last_check ? channel.last_check : null) as ChannelCheck | null;
   const cronStatus = (cron.data ?? {}) as { available?: boolean; jobs?: Array<{ name: string; active: boolean }> };
   const tickScheduled = Boolean(cronStatus.jobs?.some((j) => j.name === "vip-tick" && j.active));
-  const linkValid = settings.admin.linkCode && settings.admin.linkCodeExpiresAt && new Date(settings.admin.linkCodeExpiresAt).getTime() > Date.now();
+  const linkValid = settings.admin.linkCode && isFuture(settings.admin.linkCodeExpiresAt);
 
   return (
     <>
       <PageHeader title="Canal y bot" description="Mantenimiento: conexión del bot, canal VIP, reglas, avisos y programador." />
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader title={<span id="bot" className="flex items-center gap-2"><Bot className="h-4 w-4" />Bot</span>} actions={bot.webhookOk ? <Badge tone="success" dot>Conectado</Badge> : <Badge tone="danger" dot>Sin conectar</Badge>} />
           <CardBody className="space-y-4">

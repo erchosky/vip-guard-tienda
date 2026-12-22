@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   BarChart3, Bell, Crown, FileText, LayoutDashboard, LogOut, Megaphone, Menu, MessageSquareText, Monitor, Moon,
   Package, Radio, Receipt, Settings2, ShoppingBag, Sparkles, Sun, Tags, UsersRound, Wallet, X,
@@ -32,10 +32,11 @@ export function AdminShell({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  // El menú del móvil queda ligado a la página en la que se abrió: al navegar se cierra solo.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (next: boolean) => setOpenOn(next ? pathname : null);
   const [theme, setTheme] = useState<Theme>(initialTheme);
-
-  useEffect(() => setOpen(false), [pathname]);
 
   const vipNav: NavItem[] = [
     { href: "/admin/vip", label: "Resumen", icon: <LayoutDashboard className="h-[18px] w-[18px]" />, exact: true },

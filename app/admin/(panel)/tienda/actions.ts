@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { adminAction } from "@/modules/admin/action";
 import { f } from "@/modules/admin/form";
 import type { ActionState } from "@/components/ui/action-form";
@@ -143,7 +143,7 @@ export async function saveBrandAction(_: ActionState, form: FormData) {
       ...(logo ? { logoPath: logo.path, logoUrl: logo.url } : removeLogo ? { logoPath: null, logoUrl: null } : {}),
     });
     if ((logo || removeLogo) && current.logoPath && current.logoPath !== next.logoPath) await removeImage(current.logoPath);
-    revalidateTag(CATALOG_TAG);
+    updateTag(CATALOG_TAG);
     await logActivity({ actor: "admin", action: "brand_saved", summary: "Marca y contacto actualizados" });
     return "Guardado.";
   });
@@ -155,7 +155,7 @@ export async function saveShopSettingsAction(_: ActionState, form: FormData) {
       vipDiscountPercent: f.int(form, "vipDiscountPercent", 0, 0, 90),
       soldVisibleDays: f.int(form, "soldVisibleDays", 3, 0, 60),
     });
-    revalidateTag(CATALOG_TAG);
+    updateTag(CATALOG_TAG);
     await logActivity({ actor: "admin", action: "shop_settings", summary: "Ajustes de la tienda actualizados" });
     return "Ajustes guardados.";
   });

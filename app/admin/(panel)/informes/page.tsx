@@ -41,7 +41,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         <Stat label="Tienda" value={euros(r.shop.revenueCents)} hint={`${r.shop.sales} ${r.shop.sales === 1 ? "venta" : "ventas"} · envíos ${euros(r.shop.shippingCents)}`} />
         <Stat label="«Me interesa»" value={r.interests} />
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card>
           <CardHeader title="Por método de pago" />
           <CardBody>

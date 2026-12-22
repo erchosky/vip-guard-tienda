@@ -42,7 +42,7 @@ Una sola migración consolidada: `supabase/migrations/20260926000001_schema_v2.s
 ## Seguridad
 
 - MiniApp: `initData` validado con HMAC y caducidad configurable. Límite de peticiones por cliente.
-- Panel: el middleware comprueba la firma, cada página comprueba la sesión en la base de datos y cada acción verifica mismo origen, sesión y límite de ritmo. El login se bloquea 15 minutos tras 5 fallos.
+- Panel: `proxy.ts` comprueba la firma, cada página comprueba la sesión en la base de datos y cada acción verifica mismo origen, sesión y límite de ritmo. El login se bloquea 15 minutos tras 5 fallos.
 - Fotos: validación de firma real, tipo, tamaño (5 MB) y dimensiones en el servidor. Solo se borran rutas propias.
 - CSP estricta, HSTS, `X-Frame-Options: DENY` en el panel y `noindex`.
 - Exportaciones protegidas contra la inyección de fórmulas en Excel.

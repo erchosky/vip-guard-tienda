@@ -39,7 +39,7 @@ export default async function VipHome() {
         <Stat label="Altas / renovaciones" value={`${o.newMembersMonth ?? 0} / ${o.renewalsMonth ?? 0}`} hint="este mes" />
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader title="Caducan pronto" description="Próximos 7 días" actions={<Link href="/admin/vip/miembros?f=expiring" className="link text-sm">Ver todos</Link>} />
           {expiring.data?.length ? (

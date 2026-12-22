@@ -95,7 +95,7 @@ export function SaleForm({ action, products, defaultProductId, customer }: { act
         </Select>
       </Field>
       <CustomerPicker initial={customer} />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Importe cobrado" hint="Sin contar el envío"><MoneyInput name="amount" value={amount} onChange={(e) => setAmount(e.target.value)} required /></Field>
         <Field label="Gastos de envío cobrados" hint="Opcional"><MoneyInput name="shipping" /></Field>
       </div>

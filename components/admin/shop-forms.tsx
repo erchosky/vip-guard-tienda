@@ -9,7 +9,7 @@ export function CategoryForm({ action, category }: { action: FormAction; categor
   return (
     <ActionForm action={action} className="space-y-4" resetOnSuccess={!category}>
       {category ? <input type="hidden" name="id" value={category.id} /> : null}
-      <div className="grid gap-4 sm:grid-cols-[1fr_140px]">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_140px]">
         <Field label="Nombre"><Input name="name" defaultValue={category?.name} required maxLength={60} placeholder="Tangas" /></Field>
         <Field label="Orden"><Input name="sort_order" type="number" defaultValue={category?.sort_order ?? 100} /></Field>
       </div>
@@ -30,7 +30,7 @@ export function CategoryForm({ action, category }: { action: FormAction; categor
 export function BrandForm({ action, brand }: { action: FormAction; brand: { name: string; tagline: string; contactUsername: string; logo: UploadedImage | null } }) {
   return (
     <ActionForm action={action} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Nombre" hint="Se usa como {creadora} en todos los textos"><Input name="name" defaultValue={brand.name} required maxLength={40} /></Field>
         <Field label="Tu @usuario de Telegram" hint="Aquí llegan los mensajes «Me interesa» y de planes"><Input name="contactUsername" defaultValue={brand.contactUsername ? `@${brand.contactUsername}` : ""} placeholder="@tu_usuario" maxLength={60} /></Field>
       </div>
@@ -44,7 +44,7 @@ export function BrandForm({ action, brand }: { action: FormAction; brand: { name
 export function ShopSettingsForm({ action, vipDiscountPercent, soldVisibleDays }: { action: FormAction; vipDiscountPercent: number; soldVisibleDays: number }) {
   return (
     <ActionForm action={action} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Descuento VIP general (%)" hint="Se aplica a todo lo que no tenga un precio VIP propio. 0 = sin descuento.">
           <Input name="vipDiscountPercent" type="number" min={0} max={90} defaultValue={vipDiscountPercent} />
         </Field>

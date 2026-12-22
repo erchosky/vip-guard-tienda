@@ -31,7 +31,7 @@ export default async function ShopHome() {
         <Stat label="Productos disponibles" value={o.productsAvailable ?? 0} href="/admin/tienda/productos?estado=available" />
         <Stat label="En oferta ahora" value={o.productsOnOffer ?? 0} />
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader title="Intereses nuevos" actions={<Link className="link text-sm" href="/admin/tienda/intereses">Ver todos</Link>} />
           {interests.data?.length ? (

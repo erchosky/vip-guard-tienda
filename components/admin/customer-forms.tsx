@@ -36,7 +36,7 @@ export function PaymentForm({ action, customerId, plans, hasPaidBefore, isActive
       <input type="hidden" name="customerId" value={customerId} />
       <input type="hidden" name="method" value={method} />
       <Field label="Plan">
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {plans.map((p) => {
             const price = hasPaidBefore ? p.renewalCents : p.firstCents;
             return (
@@ -54,7 +54,7 @@ export function PaymentForm({ action, customerId, plans, hasPaidBefore, isActive
         </div>
         <input type="hidden" name="planId" value={planId} />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Importe cobrado" hint={isActive ? "Los días se suman a los que ya tiene." : "Los días cuentan desde ahora."}>
           <MoneyInput name="amount" value={amount} onChange={(e) => setAmount(e.target.value)} required />
         </Field>

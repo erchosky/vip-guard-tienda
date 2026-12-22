@@ -8,7 +8,7 @@ const SPACE_COOKIE = "admin_space";
  * aquí; la revocación de la sesión se comprueba en el servidor en cada página.
  * También recuerda en qué panel (VIP o Tienda) estabas.
  */
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isLogin = pathname === "/admin/login";
   const valid = isLogin ? false : await verifyAdminTokenWithSecret(request.cookies.get(ADMIN_COOKIE)?.value, process.env.SESSION_SECRET);

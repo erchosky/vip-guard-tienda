@@ -31,15 +31,16 @@ export function ActionForm({
 }) {
   const [state, formAction] = useActionState(action, {});
   const formRef = useRef<HTMLFormElement>(null);
-  const [visible, setVisible] = useState(false);
+  // Marca del último aviso ya retirado; cada respuesta trae la suya, así que una nueva se ve siempre.
+  const [dismissedAt, setDismissedAt] = useState<number>();
+  const visible = Boolean(state.at) && state.at !== dismissedAt;
 
   useEffect(() => {
     if (!state.at) return;
-    setVisible(true);
     if (state.ok) {
       if (resetOnSuccess) formRef.current?.reset();
       onSuccess?.();
-      const timer = setTimeout(() => setVisible(false), 3500);
+      const timer = setTimeout(() => setDismissedAt(state.at), 3500);
       return () => clearTimeout(timer);
     }
   }, [state.at, state.ok, resetOnSuccess, onSuccess]);
@@ -55,7 +56,7 @@ export function ActionForm({
       }}
     >
       {children}
-      {visible && state.at ? (
+      {visible ? (
         <div
           role="status"
           className={cn(

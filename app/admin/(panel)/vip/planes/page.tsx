@@ -16,7 +16,7 @@ export default async function PlansPage() {
   return (
     <>
       <PageHeader title="Planes y precios" description="Lo que ven los clientes en el bot y en la tienda. Cambiar un precio no afecta a quien ya ha pagado." />
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <div className="space-y-4 lg:col-span-3">
           {plans.length === 0 ? <p className="text-sm text-muted">Todavía no hay planes. Crea el primero a la derecha.</p> : null}
           {plans.map((plan) => (

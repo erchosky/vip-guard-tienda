@@ -38,7 +38,7 @@ export default async function SalesPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <PageHeader title="Ventas" description="Registra aquí cada venta para llevar las cuentas y el historial de cada cliente." actions={<LinkButton download href={qs("/api/admin/export/ventas", { mes: month })} variant="secondary" icon={<Download className="h-4 w-4" />}>Excel del mes</LinkButton>} />
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <Card className="h-fit lg:col-span-2">
           <CardHeader title="Registrar venta" />
           <CardBody><SaleForm action={registerSaleAction} products={productOptions} defaultProductId={sp.producto} customer={c ? { id: c.id, label: customerName(c) } : null} /></CardBody>

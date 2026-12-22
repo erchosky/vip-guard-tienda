@@ -83,7 +83,7 @@ export default async function EditProductPage({ params, searchParams }: { params
         }}
       />
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader title="Registrar venta de este producto" />
           <CardBody>

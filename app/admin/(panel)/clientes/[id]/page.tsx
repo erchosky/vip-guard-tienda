@@ -23,6 +23,8 @@ import { voidSaleAction } from "../../tienda/actions";
 export const metadata: Metadata = { title: "Ficha de cliente" };
 export const dynamic = "force-dynamic";
 
+const inThirtyDays = () => new Date(Date.now() + 30 * 86_400_000);
+
 export default async function CustomerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
@@ -87,7 +89,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
         <Stat label="Total" value={euros(s.total_spent_cents)} tone="success" />
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-5">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-5">
         <div className="space-y-6 lg:col-span-3">
           <Card>
             <CardHeader title={status === "active" ? "Renovar VIP" : paid ? "Volver a dar VIP" : "Dar de alta en el VIP"} description="Guarda el pago, suma los días y el bot le manda el acceso. Todo en un paso." />
@@ -174,7 +176,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
             <CardBody className="space-y-5">
               <DaysForm action={adjustDaysAction} customerId={id} />
               <div className="border-t border-line pt-4">
-                <EndDateForm action={setEndDateAction} customerId={id} current={dateToMadridLocal(sub?.ends_at ?? new Date(Date.now() + 30 * 86_400_000))} />
+                <EndDateForm action={setEndDateAction} customerId={id} current={dateToMadridLocal(sub?.ends_at ?? inThirtyDays())} />
               </div>
             </CardBody>
           </Card>

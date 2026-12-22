@@ -15,7 +15,7 @@ export default async function CategoriesPage() {
   return (
     <>
       <PageHeader title="Categorías" description="Los filtros de la tienda (Tangas, Calcetines, Packs…). Solo se muestran las que tienen productos visibles." />
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <div className="space-y-3 lg:col-span-3">
           {categories.length === 0 ? <p className="text-sm text-muted">Aún no hay categorías.</p> : null}
           {categories.map((c) => (

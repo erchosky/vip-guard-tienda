@@ -1,5 +1,5 @@
 import "server-only";
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { db, must } from "@/modules/core/db";
 import { AppError, dbError } from "@/modules/core/errors";
 import { logActivity } from "@/modules/core/activity";
@@ -57,6 +57,6 @@ export async function saveCategory(input: {
     const { error } = await db().from("shop_categories").insert({ ...row, slug });
     if (error) throw dbError(error, "insert_category");
   }
-  revalidateTag(CATALOG_TAG);
+  updateTag(CATALOG_TAG);
   await logActivity({ actor: "admin", action: previous ? "category_updated" : "category_created", summary: `${previous ? "Categoría editada" : "Categoría creada"}: «${name}»` });
 }

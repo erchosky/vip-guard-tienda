@@ -67,7 +67,7 @@ export function ProductForm({ action, values, categories, vipDiscountPercent }: 
   }, [v.price, v.offer_price, v.offer_starts_at, v.offer_ends_at, v.vip_price, onOffer, vipDiscountPercent]);
 
   return (
-    <ActionForm action={action} className="grid gap-6 lg:grid-cols-[1fr_320px]">
+    <ActionForm action={action} className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
       {v.id ? <input type="hidden" name="id" value={v.id} /> : null}
       {values.updated_at ? <input type="hidden" name="updated_at" value={values.updated_at} /> : null}
       <input type="hidden" name="on_offer" value={onOffer ? "on" : ""} />
@@ -84,7 +84,7 @@ export function ProductForm({ action, values, categories, vipDiscountPercent }: 
           <CardHeader title="Producto" />
           <CardBody className="space-y-4">
             <Field label="Título"><Input name="title" value={v.title} onChange={set("title")} required maxLength={120} placeholder="Tanga rosa de encaje" /></Field>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Categoría">
                 <Select name="category_id" value={v.category_id} onChange={set("category_id")}>
                   <option value="">Sin categoría</option>
@@ -108,7 +108,7 @@ export function ProductForm({ action, values, categories, vipDiscountPercent }: 
         <Card>
           <CardHeader title="Precio" />
           <CardBody className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Precio"><MoneyInput name="price" value={v.price} onChange={set("price")} required /></Field>
               <Field label="Precio VIP (opcional)" hint={vipDiscountPercent ? `Si lo dejas vacío, el VIP paga un ${vipDiscountPercent}% menos (Ajustes).` : "Si lo dejas vacío, el VIP paga lo mismo."}>
                 <MoneyInput name="vip_price" value={v.vip_price} onChange={set("vip_price")} />
@@ -120,7 +120,7 @@ export function ProductForm({ action, values, categories, vipDiscountPercent }: 
                 <input type="checkbox" checked={onOffer} onChange={(e) => setOnOffer(e.target.checked)} className="h-5 w-5 accent-[rgb(var(--c-accent))]" />
               </label>
               {onOffer ? (
-                <div className="mt-3 grid gap-4 sm:grid-cols-3">
+                <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <Field label="Precio de oferta"><MoneyInput name="offer_price" value={v.offer_price} onChange={set("offer_price")} required /></Field>
                   <Field label="Empieza" hint="Vacío = ya"><Input type="datetime-local" name="offer_starts_at" value={v.offer_starts_at} onChange={set("offer_starts_at")} /></Field>
                   <Field label="Termina" hint="Vacío = sin fin"><Input type="datetime-local" name="offer_ends_at" value={v.offer_ends_at} onChange={set("offer_ends_at")} /></Field>
@@ -133,7 +133,7 @@ export function ProductForm({ action, values, categories, vipDiscountPercent }: 
         <Card>
           <CardHeader title="Estado y orden" />
           <CardBody className="space-y-4">
-            <div className="grid gap-2 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               {STATUS_OPTIONS.map((o) => (
                 <label key={o.value} className={cn("cursor-pointer rounded-xl border px-3 py-2.5 transition", v.status === o.value ? "border-accent bg-accent-soft" : "border-line hover:bg-subtle")}>
                   <input type="radio" name="status" value={o.value} checked={v.status === o.value} onChange={set("status")} className="sr-only" />
@@ -142,7 +142,7 @@ export function ProductForm({ action, values, categories, vipDiscountPercent }: 
                 </label>
               ))}
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Switch name="is_featured" defaultChecked={v.is_featured} label="Destacado" description="Sale el primero en la tienda." />
               <Field label="Orden" hint="Menor número = antes"><Input name="sort_order" type="number" defaultValue={v.sort_order} /></Field>
             </div>

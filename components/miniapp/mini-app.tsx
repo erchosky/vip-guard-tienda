@@ -9,7 +9,7 @@ import type { MiniAppPayload } from "@/modules/shop/miniapp";
 import type { PublicProduct } from "@/modules/shop/types";
 import { applyTelegramTheme, haptic, insideTelegram, openLink, waitForWebApp, webApp } from "./telegram";
 
-type Phase = { name: "loading" } | { name: "outside" } | { name: "error"; message: string } | { name: "ready"; data: MiniAppPayload };
+type Phase = { name: "loading" } | { name: "outside" } | { name: "error"; message: string } | { name: "ready"; data: MiniAppPayload; initData: string };
 type Tab = "shop" | "vip";
 
 const money = (cents: number) =>
@@ -29,7 +29,7 @@ export function MiniApp() {
       const res = await fetch("/api/shop", { headers: { authorization: `tma ${initData.current}` }, cache: "no-store" });
       const json = await res.json().catch(() => null);
       if (!res.ok || !json?.ok) throw new Error(json?.error?.message ?? "No se pudo cargar la tienda.");
-      setPhase({ name: "ready", data: json.data as MiniAppPayload });
+      setPhase({ name: "ready", data: json.data as MiniAppPayload, initData: initData.current });
     } catch (error) {
       setPhase({ name: "error", message: error instanceof Error ? error.message : "No se pudo cargar la tienda." });
     }
@@ -66,7 +66,7 @@ export function MiniApp() {
       {phase.name === "error" ? (
         <Centered title="Uy, algo ha fallado" body={phase.message} action={<button onClick={() => void load()} className="mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold" style={{ background: "var(--tg-button)", color: "var(--tg-button-text)" }}><RefreshCw className="h-4 w-4" />Reintentar</button>} />
       ) : null}
-      {phase.name === "ready" ? <Store data={phase.data} initData={initData.current} reload={load} /> : null}
+      {phase.name === "ready" ? <Store data={phase.data} initData={phase.initData} reload={load} /> : null}
     </div>
   );
 }

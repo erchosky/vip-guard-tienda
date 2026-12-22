@@ -25,7 +25,7 @@ export default async function BroadcastPage() {
   return (
     <>
       <PageHeader title="Difusión" description="Manda un mensaje del bot a un grupo de clientes. Quien bloqueó el bot o está vetado no lo recibe." />
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <Card className="lg:col-span-3">
           <CardHeader title="Nuevo mensaje" />
           <CardBody><BroadcastForm action={sendBroadcastAction} counts={counts} /></CardBody>

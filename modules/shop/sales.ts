@@ -1,5 +1,5 @@
 import "server-only";
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { db, must } from "@/modules/core/db";
 import { dbError, AppError } from "@/modules/core/errors";
 import { logActivity } from "@/modules/core/activity";
@@ -27,7 +27,7 @@ export async function registerSale(input: {
     p_note: input.note ?? null,
   });
   if (error) throw dbError(error, "register_sale");
-  revalidateTag(CATALOG_TAG);
+  updateTag(CATALOG_TAG);
   const product = await must<{ title: string } | null>(db().from("shop_products").select("title").eq("id", input.productId).maybeSingle(), "sale_product");
   await logActivity({
     actor: "admin",
@@ -43,6 +43,6 @@ export async function voidSale(saleId: string, reason: string) {
   const { data, error } = await db().rpc("shop_void_sale", { p_sale_id: saleId, p_reason: reason });
   if (error) throw dbError(error, "void_sale");
   if (!data) throw new AppError("not_voidable", "Esa venta ya estaba anulada.");
-  revalidateTag(CATALOG_TAG);
+  updateTag(CATALOG_TAG);
   await logActivity({ actor: "admin", action: "shop_sale_voided", summary: `Venta anulada: ${reason || "sin motivo"}`, data: { sale_id: saleId } });
 }

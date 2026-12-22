@@ -1,5 +1,5 @@
 import "server-only";
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { db, must } from "@/modules/core/db";
 import { AppError, dbError } from "@/modules/core/errors";
 import { logActivity } from "@/modules/core/activity";
@@ -102,7 +102,7 @@ export async function saveProduct(input: ProductInput): Promise<string> {
   }
 
   await syncImages(id, input.images);
-  revalidateTag(CATALOG_TAG);
+  updateTag(CATALOG_TAG);
   await logActivity({
     actor: "admin",
     action: previous ? "product_updated" : "product_created",
@@ -139,7 +139,7 @@ export async function setProductStatus(id: string, status: ProductStatus) {
   if (product.status === status) return;
   const shop = await getSettings("shop");
   await must(db().from("shop_products").update({ status, ...statusDates(product, status, shop.soldVisibleDays) }).eq("id", id), "set_product_status");
-  revalidateTag(CATALOG_TAG);
+  updateTag(CATALOG_TAG);
   await logActivity({ actor: "admin", action: "product_status", summary: `«${product.title}» ahora está ${PRODUCT_STATUS_LABELS[status].toLowerCase()}`, data: { product_id: id } });
 }
 
