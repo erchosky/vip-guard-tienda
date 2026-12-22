@@ -31,14 +31,14 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   const methods = new Set([...Object.keys(r.vip.byMethod ?? {}), ...Object.keys(r.shop.byMethod ?? {})]);
   return (
     <>
-      <PageHeader title={<span>Informe de <span className="capitalize">{monthLabel(month)}</span></span>} description="Resumen del mes. Pulsa «Guardar como PDF» para quedártelo." actions={<PrintButton />} />
+      <PageHeader title={`Informe de ${monthLabel(month)}`} description="Resumen del mes. Pulsa «Guardar como PDF» para quedártelo." actions={<PrintButton />} />
       <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
         <MonthPicker month={month} hrefFor={(m) => qs("/admin/informes", { mes: m })} />
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Total ingresado" value={euros(r.vip.revenueCents + r.shop.revenueCents)} tone="success" />
-        <Stat label="VIP" value={euros(r.vip.revenueCents)} hint={`${r.vip.newMembers} altas · ${r.vip.renewals} renovaciones`} />
-        <Stat label="Tienda" value={euros(r.shop.revenueCents)} hint={`${r.shop.sales} ventas · envíos ${euros(r.shop.shippingCents)}`} />
+        <Stat label="VIP" value={euros(r.vip.revenueCents)} hint={`${r.vip.newMembers} ${r.vip.newMembers === 1 ? "alta" : "altas"} · ${r.vip.renewals} ${r.vip.renewals === 1 ? "renovación" : "renovaciones"}`} />
+        <Stat label="Tienda" value={euros(r.shop.revenueCents)} hint={`${r.shop.sales} ${r.shop.sales === 1 ? "venta" : "ventas"} · envíos ${euros(r.shop.shippingCents)}`} />
         <Stat label="«Me interesa»" value={r.interests} />
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-3">

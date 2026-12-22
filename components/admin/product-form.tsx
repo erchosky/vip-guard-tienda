@@ -183,7 +183,7 @@ function PhonePreview({ title, image, size, color, status, digital, normal, vip 
           <span className="text-lg font-bold">{fmt(normal.finalCents)}</span>
           {normal.compareAtCents ? <span className="text-sm text-muted line-through">{fmt(normal.compareAtCents)}</span> : null}
         </div>
-        {normal.vipAdvantage ? <p className="text-xs font-medium text-amber-600">👑 VIP: {fmt(vip.finalCents)}</p> : null}
+        {normal.vipAdvantage ? <p className="text-xs font-medium text-warning">👑 VIP: {fmt(vip.finalCents)}</p> : null}
         {status === "draft" || status === "hidden" ? <p className="pt-1 text-xs text-warning">No visible en la tienda ({status === "draft" ? "borrador" : "oculto"})</p> : null}
       </div>
     </div>

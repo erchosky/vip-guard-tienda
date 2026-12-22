@@ -50,7 +50,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
         <FilterChips active={method} items={[{ key: "todos", label: "Todos", href: qs("/admin/vip/pagos", { mes: month }) }, ...Object.entries(METHOD_LABEL).map(([k, label]) => ({ key: k, label, href: qs("/admin/vip/pagos", { mes: month, metodo: k }) }))]} />
       </div>
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Total cobrado" value={euros(total)} tone="accent" hint={`${valid.length} pagos`} />
+        <Stat label="Total cobrado" value={euros(total)} tone="accent" hint={`${valid.length} ${valid.length === 1 ? "pago" : "pagos"}`} />
         <Stat label="Altas" value={valid.filter((r) => r.kind === "first").length} />
         <Stat label="Renovaciones" value={valid.filter((r) => r.kind === "renewal").length} />
         <Stat label="Por método" value={<span className="text-base">{[...byMethod.entries()].map(([m, c]) => `${METHOD_LABEL[m]} ${euros(c)}`).join(" · ") || "—"}</span>} />

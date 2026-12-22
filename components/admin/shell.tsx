@@ -79,7 +79,7 @@ export function AdminShell({
       </div>
       <nav className="mt-4 flex-1 space-y-0.5 overflow-y-auto px-3" aria-label="Secciones">
         {nav.map((item) => <NavLink key={item.href} item={item} pathname={pathname} />)}
-        <p className="px-3 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-wider text-muted/80">General</p>
+        <p className="px-3 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-wider text-muted">General</p>
         {common.map((item) => <NavLink key={item.href} item={item} pathname={pathname} />)}
       </nav>
       <div className="space-y-3 border-t border-line p-3">

@@ -152,7 +152,7 @@ function Store({ data, initData, reload }: { data: MiniAppPayload; initData: str
             <h1 className="truncate text-lg font-bold leading-tight">{tab === "shop" ? t("shop.title") : data.brand.name}</h1>
             <p className="truncate text-[13px]" style={{ color: "var(--tg-hint)" }}>{data.brand.tagline || (isVip ? "👑 VIP" : "")}</p>
           </div>
-          {isVip ? <span className="rounded-full bg-amber-400/20 px-2.5 py-1 text-xs font-semibold text-amber-600">👑 VIP</span> : null}
+          {isVip ? <span className="rounded-full bg-amber-400/20 px-2.5 py-1 text-xs font-semibold tg-vip">👑 VIP</span> : null}
         </div>
       </header>
 
@@ -200,19 +200,19 @@ function ProductCard({ product, t, onOpen }: { product: PublicProduct; t: (k: st
   const badge = sold ? t("shop.badge_sold") : product.status === "reserved" ? t("shop.badge_reserved") : product.price.offerActive ? t("shop.badge_offer") : null;
   return (
     <button onClick={onOpen} className="flex h-full flex-col justify-start overflow-hidden rounded-2xl text-left shadow-sm transition active:scale-[.98]" style={{ background: "var(--tg-bg)" }}>
-      <div className="relative aspect-[4/5] w-full" style={{ background: "var(--tg-secondary)" }}>
+      <div className={cx("relative w-full", product.images[0] ? "aspect-[4/5]" : "h-28")} style={{ background: product.images[0] ? "var(--tg-secondary)" : "color-mix(in srgb, var(--tg-button) 9%, var(--tg-bg))" }}>
         {product.images[0] ? (
           <Image src={product.images[0].url} alt={product.title} fill sizes="(max-width: 512px) 50vw, 256px" className={cx("object-cover", sold && "opacity-60 grayscale")} unoptimized />
-        ) : <div className="grid h-full place-items-center" style={{ color: "var(--tg-hint)" }}><Package className="h-8 w-8" /></div>}
+        ) : <div className="grid h-full place-items-center" style={{ color: "var(--tg-button)" }}><Package className="h-8 w-8" strokeWidth={1.5} aria-hidden /></div>}
         {badge ? <span className={cx("absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide text-white", badge === t("shop.badge_offer") ? "bg-rose-600" : "bg-black/70")}>{badge}</span> : null}
       </div>
       <div className="p-2.5">
         <p className="line-clamp-2 text-[13px] font-semibold leading-snug">{product.title}</p>
         <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
-          <span className={cx("text-[15px] font-bold", product.price.isVipPrice && "text-amber-600")}>{money(product.price.finalCents)}</span>
+          <span className={cx("text-[15px] font-bold", product.price.isVipPrice && "tg-vip")}>{money(product.price.finalCents)}</span>
           {product.price.compareAtCents ? <span className="text-xs line-through" style={{ color: "var(--tg-hint)" }}>{money(product.price.compareAtCents)}</span> : null}
         </div>
-        {product.price.vipAdvantage && !product.price.isVipPrice ? <p className="mt-0.5 text-[11px] font-medium text-amber-600">👑 {money(product.price.vipCents)}</p> : null}
+        {product.price.vipAdvantage && !product.price.isVipPrice ? <p className="mt-0.5 text-[11px] font-medium tg-vip">👑 {money(product.price.vipCents)}</p> : null}
       </div>
     </button>
   );
@@ -227,12 +227,18 @@ function ProductSheet({ product, t, isVip, hasContact, onClose, onInterest, onVi
   const sold = product.status === "sold";
   const reserved = product.status === "reserved";
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto" style={{ background: "var(--tg-bg)" }} role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-50 overflow-y-auto" style={{ background: "var(--tg-bg)" }} role="dialog" aria-modal="true" aria-label={product.title}>
       <div className="mx-auto max-w-lg pb-[calc(96px+env(safe-area-inset-bottom))]">
         <div className="relative">
           <div
-            className="flex aspect-[4/5] snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]"
+            className={cx("flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]", product.images.length ? "aspect-[4/5]" : "h-48")}
             style={{ background: "var(--tg-secondary)" }}
             onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
           >
@@ -261,14 +267,14 @@ function ProductSheet({ product, t, isVip, hasContact, onClose, onInterest, onVi
           <h2 className="text-xl font-bold leading-snug">{product.title}</h2>
 
           <div className="rounded-2xl p-4" style={{ background: "var(--tg-secondary)" }}>
-            {product.price.isVipPrice ? <p className="mb-1 text-xs font-semibold text-amber-600">{t("shop.vip_price")}</p> : null}
+            {product.price.isVipPrice ? <p className="mb-1 text-xs font-semibold tg-vip">{t("shop.vip_price")}</p> : null}
             <div className="flex items-baseline gap-2">
-              <span className={cx("text-3xl font-extrabold tracking-tight", product.price.isVipPrice && "text-amber-600")}>{money(product.price.finalCents)}</span>
+              <span className={cx("text-3xl font-extrabold tracking-tight", product.price.isVipPrice && "tg-vip")}>{money(product.price.finalCents)}</span>
               {product.price.compareAtCents ? <span className="text-base line-through" style={{ color: "var(--tg-hint)" }}>{money(product.price.compareAtCents)}</span> : null}
             </div>
             {product.price.offerActive && product.price.offerEndsAt ? <p className="mt-1 text-sm font-medium text-rose-600">⏳ {t("shop.offer_ends", { tiempo: timeLeft(product.price.offerEndsAt) })}</p> : null}
             {!isVip && product.price.vipAdvantage ? (
-              <button onClick={onVip} className="mt-2 text-sm font-semibold text-amber-600 underline-offset-2 active:underline">{t("shop.vip_upsell", { precio_vip: money(product.price.vipCents) })}</button>
+              <button onClick={onVip} className="mt-2 text-sm font-semibold tg-vip underline-offset-2 active:underline">{t("shop.vip_upsell", { precio_vip: money(product.price.vipCents) })}</button>
             ) : null}
           </div>
 
@@ -304,7 +310,7 @@ function VipTab({ data, t, onPlan }: { data: MiniAppPayload; t: (k: string, v?: 
   const active = status === "active" && endsAt;
   return (
     <main className="space-y-4 px-4">
-      <section className={cx("overflow-hidden rounded-3xl p-5", active ? "bg-gradient-to-br from-amber-400 to-amber-600 text-white" : "")} style={active ? undefined : { background: "var(--tg-bg)" }}>
+      <section className={cx("overflow-hidden rounded-3xl p-5", active ? "bg-gradient-to-br from-amber-700 to-amber-800 text-white" : "")} style={active ? undefined : { background: "var(--tg-bg)" }}>
         <p className="text-2xl font-extrabold">{active ? t("vip.active_title") : status === "expired" ? t("vip.expired_title") : t("vip.none_title")}</p>
         <p className={cx("mt-1 text-[15px]", active ? "text-white/90" : "")} style={active ? undefined : { color: "var(--tg-hint)" }}>
           {active ? t("vip.active_body", { dias_restantes: timeLeft(endsAt), fecha_fin: formatHuman(endsAt) }) : status === "expired" && endsAt ? t("vip.expired_body", { fecha_fin: formatHuman(endsAt) }) : t("vip.none_body")}
@@ -320,7 +326,7 @@ function VipTab({ data, t, onPlan }: { data: MiniAppPayload; t: (k: string, v?: 
             <div key={plan.id} className={cx("rounded-2xl p-4", plan.isFeatured && "ring-2 ring-amber-500")} style={{ background: "var(--tg-bg)" }}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="flex items-center gap-2 text-base font-bold">{plan.name}{plan.isFeatured ? <span className="rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-white">★</span> : null}</p>
+                  <p className="flex items-center gap-2 text-base font-bold">{plan.name}{plan.isFeatured ? <span className="rounded-full bg-amber-800 px-2 py-0.5 text-[10px] font-bold text-white">★</span> : null}</p>
                   <p className="text-[13px]" style={{ color: "var(--tg-hint)" }}>{plan.durationLabel}{plan.description ? ` · ${plan.description}` : ""}</p>
                 </div>
                 <div className="text-right">

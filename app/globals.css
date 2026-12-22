@@ -9,13 +9,13 @@
   --c-surface: 255 255 255;
   --c-subtle: 241 240 237;
   --c-fg: 24 23 22;
-  --c-muted: 112 108 103;
+  --c-muted: 99 95 90;
   --c-line: 229 227 223;
-  --c-danger: 214 48 49;
-  --c-success: 22 150 90;
-  --c-warning: 196 125 0;
+  --c-danger: 190 34 36;
+  --c-success: 14 110 64;
+  --c-warning: 140 84 0;
   --c-info: 37 99 235;
-  --c-accent: 176 128 38;
+  --c-accent: 134 92 14;
   --c-accent-fg: 255 255 255;
   --c-accent-soft: 250 243 226;
   color-scheme: light;
@@ -59,7 +59,7 @@
 
 /* Acento por panel: VIP dorado, Tienda rosa. */
 [data-space="tienda"] {
-  --c-accent: 214 51 132;
+  --c-accent: 184 32 106;
   --c-accent-fg: 255 255 255;
   --c-accent-soft: 253 235 244;
 }
@@ -83,12 +83,31 @@
   --tg-bg: var(--tg-theme-bg-color, #ffffff);
   --tg-secondary: var(--tg-theme-secondary-bg-color, #f2f2f7);
   --tg-text: var(--tg-theme-text-color, #111111);
-  --tg-hint: var(--tg-theme-hint-color, #8e8e93);
-  --tg-link: var(--tg-theme-link-color, #d63384);
-  --tg-button: var(--tg-theme-button-color, #d63384);
+  --tg-hint: var(--tg-theme-hint-color, #63636a);
+  --tg-link: var(--tg-theme-link-color, #b8206a);
+  --tg-button: var(--tg-theme-button-color, #b8206a);
   --tg-button-text: var(--tg-theme-button-text-color, #ffffff);
   background: var(--tg-secondary);
   color: var(--tg-text);
+}
+/* Dorado VIP mezclado con el texto: se lee con cualquier tema de Telegram. */
+.miniapp .tg-vip {
+  color: color-mix(in srgb, #d97706 50%, var(--tg-text));
+}
+
+/* El foco del teclado se ve siempre, también dentro de Telegram. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid rgb(var(--c-accent));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 html,

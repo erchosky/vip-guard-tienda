@@ -12,7 +12,7 @@ export function MonthPicker({ month, hrefFor }: { month: string; hrefFor: (month
   return (
     <div className="inline-flex items-center gap-1 rounded-xl border border-line bg-surface p-1">
       <Link href={hrefFor(shift(month, -1))} className="grid h-8 w-8 place-items-center rounded-lg hover:bg-subtle" aria-label="Mes anterior"><ChevronLeft className="h-4 w-4" /></Link>
-      <span className="min-w-[140px] text-center text-sm font-medium capitalize">{monthLabel(month)}</span>
+      <span aria-live="polite" className="inline-block min-w-[140px] text-center text-sm font-medium first-letter:uppercase">{monthLabel(month)}</span>
       <Link href={hrefFor(shift(month, 1))} className="grid h-8 w-8 place-items-center rounded-lg hover:bg-subtle" aria-label="Mes siguiente"><ChevronRight className="h-4 w-4" /></Link>
     </div>
   );

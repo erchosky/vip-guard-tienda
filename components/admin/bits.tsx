@@ -27,12 +27,17 @@ export function SetupChecklist({ items }: { items: SetupItem[] }) {
   const pending = items.filter((i) => !i.ok);
   if (pending.length === 0) return null;
   return (
-    <section className="card mb-6 overflow-hidden border-accent/30">
-      <div className="border-b border-line bg-accent-soft px-4 py-3 sm:px-5">
-        <p className="font-semibold text-accent">Puesta en marcha · te faltan {pending.length} de {items.length} pasos</p>
-        <p className="text-[13px] text-muted">Cuando todo esté en verde, el bot funciona solo.</p>
-      </div>
-      <ul className="divide-y divide-line">
+    <details className="card group mb-6 overflow-hidden">
+      <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-subtle sm:px-5 [&::-webkit-details-marker]:hidden">
+        <CircleAlert className="h-5 w-5 shrink-0 text-warning" aria-hidden />
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-semibold">{pending.length === 1 ? "Te falta 1 paso" : `Te faltan ${pending.length} pasos`} para que el bot funcione solo</span>
+          <span className="block truncate text-[13px] text-muted">Siguiente: {pending[0].label}</span>
+        </span>
+        <span className="text-[13px] tabular-nums text-muted">{items.length - pending.length} de {items.length}</span>
+        <ChevronRight className="h-4 w-4 text-muted transition-transform group-open:rotate-90" aria-hidden />
+      </summary>
+      <ul className="divide-y divide-line border-t border-line">
         {items.map((item) => (
           <li key={item.key}>
             <Link href={item.href} className="flex items-center gap-3 px-4 py-3 hover:bg-subtle sm:px-5">
@@ -46,7 +51,7 @@ export function SetupChecklist({ items }: { items: SetupItem[] }) {
           </li>
         ))}
       </ul>
-    </section>
+    </details>
   );
 }
 

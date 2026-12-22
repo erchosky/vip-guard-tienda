@@ -1,17 +1,50 @@
 # VIP Guard + Tienda
 
+**Un bot que gestiona tu canal VIP y tu tienda de Telegram, con un panel para llevarlo todo.**
+
+![Resumen del canal VIP con miembros, ingresos y próximos vencimientos](docs/capturas/panel.webp)
+
+| Estado | Dónde funciona | Hecho con |
+| --- | --- | --- |
+| 👌🏼 Hecho y funcionando | Telegram (bot y MiniApp) y panel web en móvil y escritorio | Next.js, TypeScript, PostgreSQL, Supabase y Tailwind CSS |
+
 La idea de este proyecto es quitar de en medio el trabajo repetitivo de gestionar un canal VIP y una tienda en Telegram. En vez de estar mirando quién ha pagado, a quién le caduca el acceso y qué productos quedan, tienes un bot y un panel donde centralizarlo todo.
 
 El bot se encarga de los accesos, las renovaciones y los avisos; desde el panel puedes gestionar miembros, planes, productos y ventas. Los pagos se siguen registrando manualmente, no hay una pasarela que cobre sola.
-
 
 Gestión de un canal VIP de pago y una tienda dentro de Telegram. El bot coordina accesos y avisos; el panel reúne miembros, planes, productos, ventas y clientes.
 
 Los pagos se registran manualmente. Para configurar la primera publicación, consulta [la guía de puesta en marcha](docs/PUESTA_EN_MARCHA.md).
 
-[Cómo funciona](#cómo-funciona) · [Arquitectura](#arquitectura) · [Arrancarlo y hacer las comprobaciones](#arrancarlo-y-hacer-las-comprobaciones)
+[Así se ve](#así-se-ve) · [Por dónde empezaría](#por-dónde-empezaría) · [Cómo funciona](#cómo-funciona) · [Arrancarlo y hacer las comprobaciones](#arrancarlo-y-hacer-las-comprobaciones) · [Cómo está organizado](#cómo-está-organizado)
 
----
+## Así se ve
+
+**La tienda en Telegram**
+
+<img src="docs/capturas/mini-tienda.webp" alt="MiniApp con el catálogo, ofertas y precios VIP" width="300">
+
+**El acceso VIP**
+
+<img src="docs/capturas/mini-vip.webp" alt="MiniApp con los días que quedan y los planes" width="300">
+
+**Productos**
+
+![Productos con su estado editable desde la lista](docs/capturas/productos.webp)
+
+**Ventas**
+
+![Registro de una venta y resumen del mes](docs/capturas/ventas.webp)
+
+**Planes**
+
+![Planes con precio de alta y de renovación](docs/capturas/planes.webp)
+
+**Informes**
+
+![Informe mensual con métodos de pago y mejores clientes](docs/capturas/informes.webp)
+
+*Capturas en local con Telegram simulado y una tienda de ejemplo; ni los clientes ni los cobros son reales.*
 
 ## Por dónde empezaría
 
@@ -34,7 +67,7 @@ Renovar **suma los días** a los que le quedan. Si ya había caducado, cuentan d
 ### Un cliente quiere algo de la tienda
 1. Abre la tienda desde el botón del bot.
 2. Ve los productos por categorías, con ofertas (precio tachado y «Termina en…»), etiquetas como RESERVADO, VENDIDO o Pieza única, y su **precio VIP** si lo es. Si no es VIP ve *«👑 VIP: 18 € · Hazte VIP»*.
-3. Pulsa **Me interesa** y se abre tu chat con el mensaje ya escrito **con los datos de ese producto**: *«¡Hola! 😊 Me interesa tu Tanga rosa (talla S) en Rosa de 19 €. ¿Sigue disponible?»*. Nunca puede salir otro producto.
+3. Pulsa **Me interesa** y se abre tu chat con el mensaje ya escrito **con los datos de ese producto**: *«¡Hola! 😊 Me interesa tu Camiseta pintada a mano (talla S) en Coral de 19 €. ¿Sigue disponible?»*. Nunca puede salir otro producto.
 4. A ti te llega un aviso del bot con quién es, si es VIP y cuántas compras lleva. El interés queda guardado en **Tienda → Intereses**.
 5. Cuando cerráis la venta, la registras en **Ventas**. Si es pieza única, pasa sola a **VENDIDO**, se ve así unos días y luego desaparece.
 
@@ -49,7 +82,21 @@ Cada persona tiene una ficha con su VIP (días restantes e historial), pagos, co
 
 ---
 
-## Arquitectura
+## Arrancarlo y hacer las comprobaciones
+
+```bash
+npm ci                 # instalar
+npm run check          # lint + tipos + tests + pruebas SQL + build (todo)
+npm test               # tests unitarios
+npm run test:sql       # prueba la base de datos en un Postgres temporal
+npm run local:stack    # entorno local completo (Postgres + Supabase y Telegram simulados)
+npm run local:dev      # la app contra ese entorno → http://localhost:3000
+npm run zip:clean      # ZIP limpio para compartir (solo archivos de git)
+```
+
+Para el entorno local hacen falta Node 22, `postgresql@16` y `postgrest` de Homebrew. La contraseña del panel local es `local-admin-1234`, y la tienda se abre en el navegador con una usuaria de prueba.
+
+## Cómo está organizado
 
 ```
 app/                    Páginas y API (Next.js 15, App Router)
@@ -70,17 +117,3 @@ scripts/                Entorno local, pruebas SQL, ZIP limpio
 ```
 
 Más detalle en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md). Las decisiones de producto están en [docs/REWORK_PLAN.md](docs/REWORK_PLAN.md).
-
-## Arrancarlo y hacer las comprobaciones
-
-```bash
-npm ci                 # instalar
-npm run check          # lint + tipos + tests + pruebas SQL + build (todo)
-npm test               # tests unitarios
-npm run test:sql       # prueba la base de datos en un Postgres temporal
-npm run local:stack    # entorno local completo (Postgres + Supabase y Telegram simulados)
-npm run local:dev      # la app contra ese entorno → http://localhost:3000
-npm run zip:clean      # ZIP limpio para compartir (solo archivos de git)
-```
-
-Para el entorno local hacen falta Node 22, `postgresql@16` y `postgrest` de Homebrew. La contraseña del panel local es `local-admin-1234`, y la tienda se abre en el navegador con una usuaria de prueba.

@@ -193,7 +193,7 @@ describe("validateInitData", () => {
     expect(result.user.first_name).toHaveLength(64);
     expect(result.user.first_name?.startsWith("Creator")).toBe(true);
     expect(result.user.last_name).toBe("Test");
-    expect(result.user.username).toBe("ninascript");
+    expect(result.user.username).toBe("creadorascript");
     expect(result.user.language_code).toBe("es-ES-extra-long");
   });
 });

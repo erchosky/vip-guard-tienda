@@ -1,12 +1,17 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import { cloneElement, isValidElement, useId, type InputHTMLAttributes, type ReactElement, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { cn } from "./cn";
 
+/** Une la etiqueta (y la ayuda) con su campo para que un lector de pantalla los lea juntos. */
 export function Field({ label, hint, children, className, htmlFor }: { label?: ReactNode; hint?: ReactNode; children: ReactNode; className?: string; htmlFor?: string }) {
+  const auto = useId();
+  const control = isValidElement(children) && CONTROLS.has(children.type) ? (children as ReactElement<{ id?: string; "aria-describedby"?: string }>) : null;
+  const id = control?.props.id ?? htmlFor ?? auto;
+  const hintId = `${auto}-ayuda`;
   return (
     <div className={className}>
-      {label ? <label className="label" htmlFor={htmlFor}>{label}</label> : null}
-      {children}
-      {hint ? <p className="hint">{hint}</p> : null}
+      {label ? <label className="label" htmlFor={control ? id : htmlFor}>{label}</label> : null}
+      {control ? cloneElement(control, { id, "aria-describedby": hint ? hintId : undefined }) : children}
+      {hint ? <p id={hintId} className="hint">{hint}</p> : null}
     </div>
   );
 }
@@ -52,3 +57,5 @@ export function Switch({ name, defaultChecked, label, description, disabled }: {
     </label>
   );
 }
+
+const CONTROLS = new Set<unknown>([Input, Textarea, Select, MoneyInput]);

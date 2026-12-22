@@ -60,7 +60,7 @@ export function CustomerPicker({ initial }: { initial?: { id: string; label: str
       ) : (
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-          <input className="input pl-9" placeholder="Busca por nombre o @usuario" value={query} onChange={(e) => setQuery(e.target.value)} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)} />
+          <input aria-label="Buscar cliente" className="input pl-9" placeholder="Busca por nombre o @usuario" value={query} onChange={(e) => setQuery(e.target.value)} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)} />
           {open ? (
             <div className="absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-xl border border-line bg-surface shadow-pop">
               {hits.map((h) => (
@@ -90,7 +90,7 @@ export function SaleForm({ action, products, defaultProductId, customer }: { act
     <ActionForm key={key} action={action} className="space-y-4" onSuccess={() => setKey((k) => k + 1)}>
       <input type="hidden" name="method" value={method} />
       <Field label="Producto">
-        <Select name="productId" value={productId} onChange={(e) => { setProductId(e.target.value); const p = products.find((x) => x.id === e.target.value); if (p) setAmount(toInput(p.priceCents)); }}>
+        <Select aria-label="Producto" name="productId" value={productId} onChange={(e) => { setProductId(e.target.value); const p = products.find((x) => x.id === e.target.value); if (p) setAmount(toInput(p.priceCents)); }}>
           {products.map((p) => <option key={p.id} value={p.id}>{p.title} · {toInput(p.priceCents)} €{p.status === "reserved" ? " (reservado)" : ""}</option>)}
         </Select>
       </Field>

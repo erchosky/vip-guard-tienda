@@ -48,8 +48,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
             return (
               <div key={p.id} className="card overflow-hidden">
                 <Link href={`/admin/tienda/productos/${p.id}`} className="block">
-                  <div className="relative aspect-square bg-subtle">
-                    {p.primary_image ? <Image src={p.primary_image} alt="" fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover" unoptimized /> : <div className="grid h-full place-items-center text-muted"><Package className="h-8 w-8" /></div>}
+                  <div className={`relative bg-subtle ${p.primary_image ? "aspect-square" : "h-28"}`}>
+                    {p.primary_image ? <Image src={p.primary_image} alt="" fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover" unoptimized /> : <div className="grid h-full place-items-center text-muted/60"><Package className="h-8 w-8" /></div>}
                     <div className="absolute left-2 top-2 flex flex-wrap gap-1">
                       <Badge tone={TONE[p.status]} className="bg-surface/90 backdrop-blur">{PRODUCT_STATUS_LABELS[p.status]}</Badge>
                       {offer ? <Badge tone="danger" className="bg-surface/90">Oferta</Badge> : null}
